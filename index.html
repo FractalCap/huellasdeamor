@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Huellas de Amor | Cuidado Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vet-blue': '#0A1C40',    /* Azul oscuro del perro en el logo */
+                        'vet-teal': '#007B88',    /* Verde/Teal del swoosh inferior */
+                        'vet-gray': '#888888',    /* Gris del gato */
+                        'vet-light': '#F8F9FA',   /* Gris ultra claro para fondos sutiles */
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Outfit"', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'gentle': 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves para el scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Formas orgánicas borrosas de fondo */
+        .ambient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+            animation: breathe 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(20px, -20px); }
+        }
+
+        /* Estilización de la selección de texto */
+        ::selection {
+            background-color: #007B88;
+            color: #FFFFFF;
+        }
+        
+        /* Ocultar scrollbar en carruseles */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Scrollbar general */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5E7EB; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #007B88; 
+        }
+
+        /* Modificación para inputs de fecha en tema oscuro */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover,
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-vet-blue font-sans antialiased overflow-x-hidden relative">
+
+    <!-- Ambient Colorful Background Elements (Colores del logo muy difuminados) -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="ambient-blob bg-vet-teal w-96 h-96 top-[-10%] left-[-10%]"></div>
+        <div class="ambient-blob bg-vet-blue w-[500px] h-[500px] bottom-[-20%] right-[-10%]" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Barra Superior Sutil -->
+    <div class="w-full bg-vet-blue text-white py-2 px-6 text-xs tracking-wider font-light z-50 relative hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex space-x-8">
+                <span class="flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-2"></i> L-S: 8 AM - 6 PM</span>
+                <span class="flex items-center"><i data-lucide="map-pin" class="w-3 h-3 mr-2"></i> Atención en Clínica y Domicilios</span>
+            </div>
+            <div class="flex items-center">
+                <i data-lucide="phone" class="w-3 h-3 mr-2"></i> 312 4849928
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Minimalista -->
+    <nav class="sticky w-full top-0 z-50 bg-white/90 backdrop-blur-md transition-all duration-500 border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 md:py-6 flex justify-between items-center relative z-50">
+            <a href="#" class="text-xl md:text-xl font-serif tracking-widest font-semibold hover:text-vet-teal transition-colors flex items-center gap-3">
+                <img src="https://i.postimg.cc/BbCgSPtY/542264505-17971138769935048-4424677918225146117-n.png" alt="Logo Huellas de Amor" class="h-10 md:h-12 w-auto object-contain">
+                <span class="text-lg md:text-xl">HUELLAS DE AMOR</span>
+            </a>
+            <div class="hidden md:flex space-x-12 text-sm tracking-wide font-light">
+                <a href="#especialidades" class="hover:text-vet-teal transition-colors pb-1 border-b border-transparent hover:border-vet-teal">Especialidades</a>
+                <a href="#servicios" class="hover:text-vet-teal transition-colors pb-1 border-b border-transparent hover:border-vet-teal">Servicios</a>
+                <a href="#contacto" class="hover:text-vet-teal transition-colors pb-1 border-b border-transparent hover:border-vet-teal">Contacto</a>
+            </div>
+            
+            <!-- Botón de Menú Móvil -->
+            <button id="mobile-menu-btn" class="md:hidden focus:outline-none z-50 relative p-2 -mr-2">
+                <i data-lucide="menu" class="w-6 h-6 text-vet-blue transition-transform" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Overlay de Menú Móvil -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white/95 backdrop-blur-lg z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-6 pb-8 h-screen">
+            <div class="flex flex-col space-y-6 text-2xl font-serif text-vet-blue mt-8 text-center">
+                <a href="#especialidades" class="mobile-link hover:text-vet-teal transition-colors pb-4 border-b border-gray-100">Especialidades</a>
+                <a href="#servicios" class="mobile-link hover:text-vet-teal transition-colors pb-4 border-b border-gray-100">Servicios</a>
+                <a href="#contacto" class="mobile-link hover:text-vet-teal transition-colors pb-4 border-b border-gray-100">Contacto</a>
+            </div>
+            <div class="mt-auto pb-12">
+                <a href="https://wa.me/573124849928" target="_blank" class="w-full inline-flex items-center justify-center space-x-3 text-white bg-vet-teal px-8 py-4 rounded-xl hover:bg-vet-blue transition-colors duration-300 shadow-lg shadow-vet-teal/20">
+                    <span class="tracking-widest text-sm uppercase font-semibold">Agendar Cita</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Atmósfera Elegante y Blanca) -->
+    <section class="relative z-10 pt-28 pb-16 md:py-24 px-6 flex flex-col justify-center items-center text-center min-h-[60vh] md:min-h-[70vh]">
+        <div class="reveal max-w-4xl mx-auto bg-white/40 backdrop-blur-sm p-6 md:p-8 rounded-3xl">
+            <span class="block text-vet-teal tracking-[0.2em] text-xs md:text-sm uppercase mb-4 md:mb-6 font-light">Veterinaria & PetShop</span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl leading-tight mb-6 md:mb-8 text-vet-blue font-light">
+                Dejamos huellas <br> de amor.
+            </h1>
+            <p class="text-base md:text-xl font-light text-vet-blue/70 max-w-2xl mx-auto leading-relaxed mb-10 md:mb-12">
+                Un espacio sereno diseñado para el bienestar de tu mascota. Ofrecemos medicina integral, diagnóstico avanzado y cuidado compasivo.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 w-full sm:w-auto">
+                <a href="https://wa.me/573124849928" class="w-full sm:w-auto inline-flex items-center justify-center space-x-3 text-white bg-vet-teal px-8 py-3.5 rounded-full hover:bg-vet-blue transition-colors duration-300 shadow-lg shadow-vet-teal/20">
+                    <span class="tracking-widest text-sm uppercase">Agendar Cita</span>
+                </a>
+                <a href="#especialidades" class="inline-flex items-center space-x-3 text-vet-blue hover:text-vet-teal transition-colors group py-2">
+                    <span class="tracking-widest text-sm uppercase">Explorar</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform duration-300"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historias / Especialidades Destacadas -->
+    <section id="especialidades" class="relative z-10 py-12 md:py-16 px-4 md:px-6 bg-white border-y border-gray-100">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-vet-gray text-[10px] md:text-xs font-light tracking-[0.3em] uppercase mb-8 md:mb-10">Accesos Rápidos</h2>
+            
+            <div class="flex overflow-x-auto space-x-4 md:space-x-8 pb-4 md:pb-6 scrollbar-hide snap-x justify-start md:justify-center px-2">
+                
+                <script>
+                    const accesos = [
+                        { icon: 'stethoscope', label: 'SERVICIOS', link: '#servicios' },
+                        { icon: 'clock', label: 'HORARIOS', link: '#contacto' },
+                        { icon: 'activity', label: 'ECOGRAFÍAS', link: '#servicios' },
+                        { icon: 'scan', label: 'RADIOGRAFÍAS', link: '#servicios' },
+                        { icon: 'droplets', label: 'BAÑOS', link: '#servicios' },
+                        { icon: 'sparkles', label: 'PROFILAXIS', link: '#servicios' },
+                        { icon: 'shopping-bag', label: 'FARMACIA', link: '#servicios' }
+                    ];
+
+                    accesos.forEach(item => {
+                        document.write(`
+                            <a href="${item.link}" class="flex flex-col items-center space-y-3 md:space-y-4 min-w-[72px] md:min-w-[80px] snap-center cursor-pointer group">
+                                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-[1px] border-gray-200 p-1 flex items-center justify-center transition-all duration-500 group-hover:border-vet-teal">
+                                    <div class="w-full h-full rounded-full bg-white border border-gray-100 flex flex-col items-center justify-center text-vet-blue transition-colors group-hover:bg-vet-light">
+                                        <i data-lucide="${item.icon}" class="w-5 h-5 md:w-6 md:h-6 text-vet-teal transition-transform group-hover:scale-110 duration-300"></i>
+                                    </div>
+                                </div>
+                                <span class="text-[9px] md:text-[10px] font-light text-vet-blue tracking-widest uppercase text-center group-hover:text-vet-teal transition-colors">${item.label}</span>
+                            </a>
+                        `);
+                    });
+                </script>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Servicios -->
+    <section id="servicios" class="relative z-10 py-16 md:py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 md:mb-24 reveal">
+                <span class="block text-vet-teal tracking-[0.2em] text-xs md:text-sm uppercase mb-3 md:mb-4 font-light">Cuidado Integral</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-vet-blue">Nuestra vocación médica.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                <!-- Card 1 -->
+                <div class="reveal group">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/fyPtZwD0/1image.jpg" alt="Consultas Médicas" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="stethoscope" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Consultas Médicas</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Evaluación integral y preventiva. Nos tomamos el tiempo necesario para escuchar, observar y diagnosticar a tu mascota sin estrés.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal group" style="transition-delay: 100ms;">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/qRPqZ1Ln/2.jpg" alt="Ecografías" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="activity" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Ecografías & Ultrasonido</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Diagnóstico por imagen de alta precisión. Un acercamiento no invasivo y silencioso para entender la salud interna de tu compañero.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal group" style="transition-delay: 200ms;">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/s2Wt4Kvm/3.jpg" alt="Procedimientos" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="scissors" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Procedimientos</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Desde profilaxis dental hasta intervenciones de cuidado, realizados bajo los más altos estándares de higiene y confort anestésico.
+                    </p>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal group">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/y8HQzBd9/4.jpg" alt="Domicilios" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="home" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Atención a Domicilios</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Llevamos la serenidad de nuestra clínica a tu hogar. Ideal para pacientes nerviosos, vacunas de rutina o asistencia prioritaria.
+                    </p>
+                </div>
+                <!-- Card 5 -->
+                <div class="reveal group" style="transition-delay: 100ms;">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/Vvwrk7Cy/5.jpg" alt="Baños Medicados" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="droplets" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Baños Medicados</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Terapias dermatológicas especializadas. Restauramos la barrera natural de la piel combinando salud clínica con bienestar estético.
+                    </p>
+                </div>
+                <!-- Card 6 -->
+                <div class="reveal group" style="transition-delay: 200ms;">
+                    <div class="h-48 md:h-56 mb-5 md:mb-6 rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group-hover:border-vet-teal/50 group-hover:shadow-xl group-hover:shadow-vet-teal/10 transition-all duration-500">
+                        <img src="https://i.postimg.cc/Cx9KKv3n/6.jpg" alt="PetShop y Farmacia" class="w-full h-full object-cover grayscale-[40%] opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vet-blue/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md p-2.5 md:p-3 rounded-xl shadow-sm text-vet-teal">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-serif mb-2 md:mb-3 text-vet-blue group-hover:text-vet-teal transition-colors duration-300">Boutique & Farmacia</h3>
+                    <p class="font-light text-vet-blue/70 leading-relaxed text-sm">
+                        Una selección curada de medicamentos, nutrición esencial y accesorios enfocados en mejorar la calidad de vida de tu mascota.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Contacto -->
+    <section id="contacto" class="relative z-10 py-16 md:py-32 px-6 bg-vet-blue text-white overflow-hidden">
+        
+        <div class="absolute top-0 right-0 w-full h-full pointer-events-none opacity-20">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full text-vet-teal" fill="currentColor">
+                <path d="M0,100 C30,70 70,50 100,0 L100,100 Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-start lg:items-center gap-12 lg:gap-16 relative z-10">
+            
+            <div class="w-full lg:w-1/2 reveal">
+                <span class="block text-vet-teal tracking-[0.2em] text-xs md:text-sm uppercase mb-3 md:mb-4 font-bold">Conectar</span>
+                <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl mb-6 md:mb-8 leading-snug text-white">
+                    Estamos aquí <br> para ayudar.
+                </h2>
+                <p class="font-light text-base md:text-lg text-white/70 mb-10 md:mb-12 max-w-md">
+                    Comunícate con nosotros para agendar una cita o resolver cualquier inquietud sobre la salud de tu mascota.
+                </p>
+
+                <div class="space-y-6 md:space-y-8">
+                    <div class="flex items-start space-x-4 md:space-x-6">
+                        <div class="mt-1 bg-white/10 p-2.5 md:p-3 rounded-full">
+                            <i data-lucide="phone" class="w-5 h-5 text-vet-teal"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs tracking-[0.2em] uppercase font-light text-white/50 mb-1">Línea Directa</p>
+                            <p class="text-lg md:text-xl font-light text-white">312 4849928</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 md:space-x-6">
+                        <div class="mt-1 bg-white/10 p-2.5 md:p-3 rounded-full">
+                            <i data-lucide="clock" class="w-5 h-5 text-vet-teal"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs tracking-[0.2em] uppercase font-light text-white/50 mb-1">Horario de Atención</p>
+                            <p class="text-base md:text-lg font-light text-white">Lunes a Sábado <br> 8:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario Premium -->
+            <div class="w-full lg:w-1/2 reveal">
+                <div class="bg-white/5 border border-white/10 p-6 sm:p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] backdrop-blur-md shadow-2xl">
+                    <h3 class="font-serif text-2xl md:text-3xl mb-2 text-white">Agenda tu cita</h3>
+                    <p class="text-white/60 font-light text-xs md:text-sm mb-6 md:mb-8">Déjanos tus datos y nos pondremos en contacto contigo.</p>
+                    
+                    <form class="space-y-5 md:space-y-6">
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-0 top-3 md:top-3.5 w-4 h-4 md:w-5 md:h-5 text-white/40"></i>
+                            <input type="text" placeholder="Tu nombre completo" class="w-full bg-transparent border-b border-white/20 py-2.5 md:py-3 pl-8 md:pl-9 text-sm md:text-base text-white placeholder-white/40 focus:outline-none focus:border-vet-teal transition-colors font-light rounded-none">
+                        </div>
+                        
+                        <div class="relative">
+                            <i data-lucide="stethoscope" class="absolute left-0 top-3 md:top-3.5 w-4 h-4 md:w-5 md:h-5 text-white/40"></i>
+                            <select class="w-full bg-transparent border-b border-white/20 py-2.5 md:py-3 pl-8 md:pl-9 text-sm md:text-base text-white/80 focus:outline-none focus:border-vet-teal transition-colors font-light appearance-none cursor-pointer rounded-none">
+                                <option class="text-vet-blue bg-white" value="">Servicio de interés...</option>
+                                <option class="text-vet-blue bg-white">Consulta en Clínica</option>
+                                <option class="text-vet-blue bg-white">Atención a Domicilio</option>
+                                <option class="text-vet-blue bg-white">Ecografía / Procedimientos</option>
+                                <option class="text-vet-blue bg-white">Farmacia / PetShop</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="absolute right-0 top-3.5 md:top-4 w-4 h-4 text-white/40 pointer-events-none"></i>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
+                            <div class="relative">
+                                <i data-lucide="calendar" class="absolute left-0 top-3 md:top-3.5 w-4 h-4 md:w-5 md:h-5 text-white/40"></i>
+                                <input type="date" class="w-full bg-transparent border-b border-white/20 py-2.5 md:py-3 pl-8 md:pl-9 pr-2 text-sm md:text-base text-white focus:outline-none focus:border-vet-teal transition-colors font-light [color-scheme:dark] rounded-none">
+                            </div>
+                            <div class="relative">
+                                <i data-lucide="clock" class="absolute left-0 top-3 md:top-3.5 w-4 h-4 md:w-5 md:h-5 text-white/40"></i>
+                                <input type="time" class="w-full bg-transparent border-b border-white/20 py-2.5 md:py-3 pl-8 md:pl-9 pr-2 text-sm md:text-base text-white focus:outline-none focus:border-vet-teal transition-colors font-light [color-scheme:dark] rounded-none">
+                            </div>
+                        </div>
+
+                        <button type="button" class="w-full bg-vet-teal text-white py-3.5 md:py-4 mt-6 md:mt-8 tracking-widest text-xs md:text-sm uppercase hover:bg-white hover:text-vet-blue transition-colors duration-300 flex items-center justify-center space-x-2 rounded-lg font-semibold shadow-lg shadow-vet-teal/20 group">
+                            <span>Solicitar Cita</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/573124849928" target="_blank" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-lg shadow-black/10 hover:scale-105 transition-transform z-50 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
+        <i data-lucide="message-circle" class="w-6 h-6 md:w-6 md:h-6"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-light text-sm ml-0 group-hover:ml-3">Hablemos</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-vet-light pt-16 md:pt-20 pb-8 md:pb-10 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16">
+                <!-- Brand -->
+                <div class="space-y-4 md:space-y-6">
+                    <a href="#" class="flex items-center gap-3 text-xl md:text-2xl font-serif tracking-widest font-semibold text-vet-blue uppercase">
+                        <img src="https://i.postimg.cc/BbCgSPtY/542264505-17971138769935048-4424677918225146117-n.png" alt="Logo Huellas de Amor" class="h-12 md:h-14 w-auto object-contain">
+                        <span>Huellas de Amor</span>
+                    </a>
+                    <p class="text-sm font-light text-vet-gray leading-relaxed">
+                        Un espacio sereno diseñado para el bienestar de tu mascota. Ofrecemos medicina integral, diagnóstico avanzado y cuidado compasivo.
+                    </p>
+                    
+                    <!-- Botones de Redes Sociales Actualizados con SVGs y colores de marca -->
+                    <div class="flex space-x-4 pt-2">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com" target="_blank" title="Instagram" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-vet-blue hover:text-white hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent transition-all duration-300 shadow-sm">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://facebook.com" target="_blank" title="Facebook" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-vet-blue hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-all duration-300 shadow-sm">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/573124849928" target="_blank" title="WhatsApp" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-vet-blue hover:text-white hover:bg-[#25D366] hover:border-[#25D366] transition-all duration-300 shadow-sm">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 2C6.495 2 2 6.496 2 12.035c0 1.768.46 3.493 1.336 5.01L2 22l5.097-1.338A10.02 10.02 0 0012.031 22c5.535 0 10.03-4.498 10.03-10.034C22.061 6.496 17.566 2 12.031 2zm5.498 14.542c-.227.638-1.32 1.218-1.821 1.282-.464.06-1.084.14-3.46-1.042-2.859-1.421-4.707-4.328-4.848-4.516-.141-.188-1.158-1.543-1.158-2.943 0-1.4.726-2.091.986-2.373.26-.282.564-.352.752-.352.188 0 .376.002.541.01.176.008.411-.064.646.505.235.569.8 1.954.87 2.096.07.142.117.307.023.495-.094.188-.141.306-.282.47-.141.164-.296.347-.423.47-.141.141-.29.294-.127.576.163.282.724 1.199 1.559 1.948 1.082.97 1.981 1.272 2.264 1.413.282.141.447.118.611-.07.164-.188.705-.823.893-1.105.188-.282.376-.235.635-.141.258.094 1.644.775 1.926.917.282.142.47.212.54.329.07.118.07.682-.157 1.32z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="font-serif text-lg text-vet-blue mb-4 md:mb-6 font-semibold">Explorar</h4>
+                    <ul class="space-y-3 md:space-y-4 text-sm font-light text-vet-gray">
+                        <li><a href="#especialidades" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Especialidades</a></li>
+                        <li><a href="#servicios" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Servicios</a></li>
+                        <li><a href="#contacto" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Contacto</a></li>
+                        <li><a href="https://wa.me/573124849928" target="_blank" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Citas Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Servicios -->
+                <div>
+                    <h4 class="font-serif text-lg text-vet-blue mb-4 md:mb-6 font-semibold">Servicios</h4>
+                    <ul class="space-y-3 md:space-y-4 text-sm font-light text-vet-gray">
+                        <li><a href="#servicios" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Consultas Médicas</a></li>
+                        <li><a href="#servicios" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Ecografías</a></li>
+                        <li><a href="#servicios" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> Baños Medicados</a></li>
+                        <li><a href="#servicios" class="hover:text-vet-teal transition-colors flex items-center group"><i data-lucide="chevron-right" class="w-3 h-3 mr-2 text-vet-teal/50 group-hover:text-vet-teal transition-colors"></i> PetShop & Farmacia</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="font-serif text-lg text-vet-blue mb-4 md:mb-6 font-semibold">Contacto</h4>
+                    <ul class="space-y-3 md:space-y-4 text-sm font-light text-vet-gray">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-3 text-vet-teal mt-0.5 shrink-0"></i>
+                            <span>Atención en Clínica y Domicilios<br>Bogotá, Colombia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-3 text-vet-teal shrink-0"></i>
+                            <span>312 4849928</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-3 text-vet-teal shrink-0"></i>
+                            <span class="break-all">contacto@huellasdeamor.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="clock" class="w-4 h-4 mr-3 text-vet-teal mt-0.5 shrink-0"></i>
+                            <span>Lunes a Sábado<br>8:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-6 md:pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center md:text-left">
+                <p class="text-xs font-light text-vet-gray">
+                    &copy; 2026 Veterinaria Huellas de Amor. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-6 text-xs font-light text-vet-gray">
+                    <a href="#" class="hover:text-vet-teal transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-vet-teal transition-colors">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica de Menú Móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        btn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if(isMenuOpen) {
+                menu.classList.remove('translate-x-full');
+                document.getElementById('menu-icon').setAttribute('data-lucide', 'x');
+                document.body.style.overflow = 'hidden'; // Evitar scroll fondo
+            } else {
+                menu.classList.add('translate-x-full');
+                document.getElementById('menu-icon').setAttribute('data-lucide', 'menu');
+                document.body.style.overflow = '';
+            }
+            lucide.createIcons();
+        });
+
+        // Cerrar menú al hacer click en un enlace
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                menu.classList.add('translate-x-full');
+                document.getElementById('menu-icon').setAttribute('data-lucide', 'menu');
+                document.body.style.overflow = '';
+                lucide.createIcons();
+            });
+        });
+
+        // Lógica de Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50; // Aparece un poco antes en mobile
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal(); // Disparo inicial
+
+        // Efecto del Navbar al hacer scroll
+        window.addEventListener("scroll", function() {
+            var navbar = document.getElementById("navbar");
+            if (window.scrollY > 30) {
+                navbar.classList.add("shadow-sm");
+                navbar.classList.remove("border-transparent");
+                navbar.classList.add("border-gray-100");
+                navbar.classList.add("py-3");
+                navbar.classList.remove("py-4", "md:py-6");
+            } else {
+                navbar.classList.remove("shadow-sm");
+                navbar.classList.add("border-transparent");
+                navbar.classList.remove("border-gray-100");
+                navbar.classList.remove("py-3");
+                navbar.classList.add("py-4", "md:py-6");
+            }
+        });
+    </script>
+</body>
+</html>
